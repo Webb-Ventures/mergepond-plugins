@@ -2,7 +2,13 @@
 
 Let Claude Code, Codex and other coding agents set up and manage their own git worktrees with [Mergepond](https://mergepond.dev). One tool call makes a branch for the task, checks it out in its own folder and runs the repository's setup recipe (copy `.env` files, link `node_modules`, install). The worktree shows on Mergepond's worktree board, marked working, ready for review or done.
 
-Everything here runs on `pond`, the command line tool that comes with Mergepond. The `pond wt` commands need the Mergepond release after 1.2; the MCP server and the hooks work with earlier versions too. Mergepond doesn't need to be running. On a machine you reach over SSH, Mergepond installs `pond` the first time it connects. To put `pond` on your `PATH` on a Mac, choose **Mergepond › Install command line tool…** (Install Command Line Tool before 1.0.7).
+Everything here runs on `pond`, the command line tool that comes with Mergepond. The `pond wt` commands need the Mergepond release after 1.2; the MCP server and the hooks work with earlier versions too. Mergepond doesn't need to be running. On a machine you reach over SSH, Mergepond installs `pond` the first time it connects. On any other Linux machine (x86_64 or ARM), install `pond` on its own:
+
+```
+curl -fsSL https://api.mergepond.dev/pond/install.sh | sh
+```
+
+It puts `pond` in `~/.local/bin`, checks the download's checksum, and upgrades when run again. On Debian and Ubuntu you can use apt instead, which keeps it up to date: see [Install pond with apt](https://mergepond.dev/docs/coding-agents#install-pond-with-apt), then `sudo apt install pond`. The plugin finds `pond` on your `PATH`, then in `~/.local/bin` and `~/.mergepond/bin` (where Mergepond links it on SSH hosts), then inside the Mac app. To put `pond` on your `PATH` on a Mac, choose **Mergepond › Install command line tool…** (Install Command Line Tool before 1.0.7).
 
 ## What is Mergepond?
 

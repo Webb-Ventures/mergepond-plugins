@@ -1,7 +1,7 @@
 {
   "name": "mergepond",
-  "version": "1.0.6",
-  "description": "Work in your own git worktree, set up by the repo's recipe (copy .env, link node_modules, install), and show progress on Mergepond's worktree board. Needs pond, which comes with Mergepond.",
+  "version": "1.0.7",
+  "description": "Work in your own git worktree, set up by the repo's recipe (copy .env, link node_modules, install), and show progress on Mergepond's worktree board. Needs pond, which comes with Mergepond; on Linux, install it on its own with curl -fsSL https://api.mergepond.dev/pond/install.sh | sh.",
   "author": {
     "name": "Webb Ventures",
     "url": "https://mergepond.dev"
