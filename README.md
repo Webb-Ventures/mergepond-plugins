@@ -64,8 +64,11 @@ Install the plugin in [`antigravity/mergepond`](antigravity/mergepond) with the 
 
 ```
 git clone https://github.com/Webb-Ventures/mergepond-plugins
-agy plugin install mergepond-plugins/antigravity/mergepond
+cd mergepond-plugins
+agy plugin install "$PWD/antigravity/mergepond"
 ```
+
+If you already have a clone, run the last line from inside it. `agy plugin install` needs a path to the plugin's folder that exists from where you run it; otherwise it fails with `install target must be a directory`.
 
 It adds the `mergepond` MCP server, the worktrees skill, and hooks that mark Antigravity's worktrees "working" when you send a message and "review" once it's idle. In a repository where you haven't chosen how agents use worktrees, the first message of a conversation reminds it to ask you.
 
