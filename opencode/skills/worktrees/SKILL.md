@@ -27,7 +27,12 @@ Save the answer with `worktree_policy`: `parent` set to the folder, and `everywh
 
 ## Starting a task in a worktree
 
-1. Call `create_worktree` with `task`, a few words about the task (such as "fix login redirect"), and a one-line `note`. The repository names the branch (`agent/claude-code/fix-login-redirect` by default). To use a particular branch, pass `branch`; for a pull request, `pr`.
+1. Call `create_worktree` with `task`, a few words about the task (such as "fix login redirect"), and a one-line `note`. Also pass:
+   - `kind`: `feat` for new or changed behaviour, `bug` for a fix, `chore` for upkeep (dependencies, CI, cleanup, docs). Mergepond guesses from the task if you leave it out, so pass it when you know.
+   - `scope`: for a feature in a clear part of the product, such as `payments` or `desktop`. Leave it out otherwise.
+   - `issue`: the ID of the Linear issue (or another tracker's) the task is for, such as `WV-12`, whenever there is one: one the user gave you, or one you found or made for the task. If you track work in Linear, find or create the issue before calling `create_worktree`.
+
+   The repository names the branch from these (`<kind>/<scope>/<task>` by default), so you get `bug/fix-login-redirect`, `feat/payments/add-transfers` or `chore/wv-12-bump-deps`. The folder nests the same way: `<folder>/<repo>/feat/payments/add-transfers`. To use a particular branch, pass `branch`; for a pull request, `pr`.
 2. Do all your work in the `path` it returns: run commands there and edit files there. Don't edit the user's own checkout.
 3. If `setup.ok` is false, read the failed step's output and tell the user; the worktree exists anyway. If `setup.done` is false, setup is still running: call `worktree_status` with `wait_seconds` before running the project.
 
@@ -40,4 +45,4 @@ Save the answer with `worktree_policy`: `parent` set to the folder, and `everywh
 
 ## Without the MCP server
 
-The same in a shell: `pond wt policy`, `pond wt policy --parent ~/worktrees [--everywhere]`, `pond wt new --task "fix login redirect" --note "…"` (prints the folder), `pond wt list`, `pond wt status`, `pond wt mark review --note "…"`. Add `--json` for machine-readable output. If `pond` says `wt` is an unknown command, its Mergepond is older than these commands: tell the user to update Mergepond. If there's no `pond` at all, tell the user: on a Mac it comes with Mergepond; on Linux they can install it with `curl -fsSL https://api.mergepond.dev/pond/install.sh | sh`, or on Debian and Ubuntu with apt (https://mergepond.dev/docs/coding-agents#install-pond-with-apt). Don't run the installer yourself unless they ask.
+The same in a shell: `pond wt policy`, `pond wt policy --parent ~/worktrees [--everywhere]`, `pond wt new --task "fix login redirect" --kind bug [--scope <area>] [--issue WV-12] --note "…"` (prints the folder), `pond wt list`, `pond wt status`, `pond wt mark review --note "…"`. Add `--json` for machine-readable output. If `pond` says `wt` is an unknown command, its Mergepond is older than these commands: tell the user to update Mergepond. If there's no `pond` at all, tell the user: on a Mac it comes with Mergepond; on Linux they can install it with `curl -fsSL https://api.mergepond.dev/pond/install.sh | sh`, or on Debian and Ubuntu with apt (https://mergepond.dev/docs/coding-agents#install-pond-with-apt). Don't run the installer yourself unless they ask.
