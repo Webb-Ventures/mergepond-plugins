@@ -93,7 +93,7 @@ Your answers are saved in the repository's `.mergepond.local.toml`, or for every
 | Tool | What it does |
 | --- | --- |
 | `worktree_policy` | Whether to use a worktree in this repository, where worktrees go, and what to do. With `isolation`, `parent` or `location` (plus `everywhere`), saves the user's answer. |
-| `create_worktree` | Start a task: a new branch named for the `task` (or a given `branch`, or a `pr`) in a new folder, set up by the recipe and marked working. Returns the folder and each setup step's result. |
+| `create_worktree` | Start a task: a new branch named for the `task`, its `kind` (feat, bug, chore), `scope` and Linear `issue`, such as `feat/payments/wv-12-add-transfers` (or a given `branch`, or a `pr`), in a new folder that nests on each `/`, set up by the recipe and marked working. Returns the folder and each setup step's result. |
 | `list_worktrees` | Every worktree: branch, folder, changes, ahead and behind, merged, on the remote, and what agents said. |
 | `worktree_status` | One worktree, with setup progress. `wait_seconds` waits for setup to finish. |
 | `mark_worktree` | `working`, `review` or `done`, with a note, for the board. |
@@ -131,7 +131,7 @@ run = ["pnpm install"]                 # commands run in the new folder, in orde
 
 [agents]
 isolation = "always"                   # always, when-asked or ask
-branch = "agent/<agent>/<task>"        # <agent> is claude-code or codex
+branch = "<kind>/<scope>/<task>"       # feat/payments/wv-12-add-transfers, bug/fix-login; also <issue>, <agent>
 ```
 
 The team file may only name an identity profile. To spell out a name and email, use your local file:
