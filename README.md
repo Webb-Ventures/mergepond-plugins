@@ -76,6 +76,26 @@ It adds the `mergepond` MCP server, the worktrees skill, and hooks that mark Ant
 
 Register `pond mcp` as a stdio MCP server, or have the agent run `pond` in a shell. `pond help` lists the commands, and `pond wt` the worktree commands.
 
+## Updating
+
+Run `pond update` to bring every installed plugin up to the latest version on `main`:
+
+```
+$ pond update
+Fetching the latest plugins from https://github.com/Webb-Ventures/mergepond-plugins…
+Claude Code (~/.claude): updated, 1.0.6 → 1.0.7. Restart Claude Code to load it.
+Antigravity: 1.0.0, up to date.
+OpenCode: not installed.
+Codex (~/.codex/AGENTS.md): up to date.
+```
+
+- **Claude Code**: runs `claude plugin marketplace update mergepond` and `claude plugin update mergepond@mergepond` in `~/.claude`, in every `~/.claude-*` config folder, and in `$CLAUDE_CONFIG_DIR`.
+- **Antigravity**: reinstalls `antigravity/mergepond` with `agy plugin install`.
+- **OpenCode**: rewrites `~/.config/opencode/plugins/mergepond.js` and the worktrees skill.
+- **Codex**: replaces the `## Worktrees (Mergepond)` section of `~/.codex/AGENTS.md` and leaves the rest of the file alone.
+
+Agents without the plugin are skipped. Set them up first, as above. `pond update --check` only reports what's out of date. `--force` reinstalls anyway, and `--from <folder or URL>` reads the plugins from a local clone or a fork. `pond update` needs a `pond` newer than 1.4.2. With an older one, update Mergepond, or run `/plugin marketplace update mergepond` in Claude Code.
+
 ## Is the agent meant to use a worktree?
 
 That's up to you, per repository. The first time an agent works in a repository, it asks whether it should:
@@ -146,7 +166,7 @@ Mergepond's worktree settings save to `.mergepond.local.toml`, or to `.mergepond
 
 ## Releasing
 
-A new plugin version is a `version` bump in `mergepond/.claude-plugin/plugin.json`, merged to `main`. Claude Code installs from `main`, so it's out as soon as it merges. The Antigravity plugin's version is in `antigravity/mergepond/plugin.json`, and the OpenCode plugin's on the first line of `opencode/mergepond.js`. The three copies of the worktrees skill (`mergepond/`, `antigravity/mergepond/` and `opencode/`) must match; CI checks.
+A new plugin version is a `version` bump in `mergepond/.claude-plugin/plugin.json`, merged to `main`. Claude Code installs from `main`, so it's out as soon as it merges, and `pond update` picks up every plugin from `main` too. The Antigravity plugin's version is in `antigravity/mergepond/plugin.json`, and the OpenCode plugin's on the first line of `opencode/mergepond.js`. The three copies of the worktrees skill (`mergepond/`, `antigravity/mergepond/` and `opencode/`) must match; CI checks.
 
 The Mergepond app bundles copies of `plugin.json`, `codex/AGENTS.md`, the Antigravity plugin and the OpenCode plugin for its **Set up pond and coding agents** sheet. Their versions are the ones the app installs and updates to. When any of them changes on `main`, the `sync-mergepond` workflow opens a pull request into Mergepond's `staging` with the new copies, or updates the one already open. Users get them with the next Mergepond release. Run it by hand from the Actions tab.
 
